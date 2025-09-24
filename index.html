@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editeur de Code - BOBOFACE</title>
+    <meta name="description"
+        content="Interactive web code editor supporting HTML, CSS, and JavaScript with live preview and simple validation tests inside the browser." />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="icon"
+        href="https://lh4.googleusercontent.com/proxy/I09n7DXJcss6wPaCjjoljN5cy4E4Z4xT7oqiROyeoRV512k-FjtFabS8uAoPMRScYb81DUSojxtT9Upm7AYj2jLixJBIIdvy0A"
+        type="image/x-icon">
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- L'entete de la page -->
+    <header>
+        <div class="container row">
+            <div class="brand">
+                <div class="logo"></div>
+                <div class="title">Editeur de Code</div>
+            </div>
+            <div class="row">
+                <button class="btn secondary" id="saveBtn" title="Save">
+                    <span>Enregistrer</span>
+                </button>
+                <button class="btn primary" id="loadBtn" title="Load">
+                    <span>Charger</span>
+                </button>
+                <input type="file" name="Fichier" id="openFile" style="display: none" />
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- CONTENEUR PRINCIPAL -->
+
+        <!-- Gauche de la page -->
+        <aside class="card panel stack">
+            <h2>Tache / Affectation</h2>
+            <textarea id="assignment" class="text" placeholder="Entrez votre tache ici..."></textarea>
+
+            <div class="stack">
+                <label for="testArea">Validation des Tests (JS seulement - optionel)</label>
+                <textarea id="testArea" class="text"
+                    placeholder="Écrivez des tests simples à ajouter après le code de l'étudiant pour vérifier la solution..."></textarea>
+            </div>
+
+            <div class="muted">
+                Tip: <span class="kbd">Ctrl</span> + <span class="kbd">S</span> pour
+                enregistrer, <span class="kbd">Ctrl</span> +
+                <span class="kbd">O</span> pour ouvrir un fichier,
+                <span class="kbd">Ctrl</span> + <span class="kbd">Enter</span> pour
+                exécuter le code.
+            </div>
+        </aside>
+
+        <!-- Centre de la page -->
+        <section class="stack" id="webOnly">
+            <div id="webEditors" class="stack panel card">
+                <div class="row">
+                    <h2>HTML / CSS / JS</h2>
+                    <div class="row">
+                        <button class="btn ok" id="runWeb">Lancer</button>
+                        <button class="btn secondary" id="openPreview">Aperçu</button>
+                    </div>
+                </div>
+
+                <div class="tabs" id="webTabs" role="tablist" aria-label="Web Editor Tabs">
+                    <button class="tab active" role="tab" aria-selected="true" tabindex="0" data-pane="html">
+                        HTML
+                    </button>
+                    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-pane="css">
+                        CSS
+                    </button>
+                    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-pane="js">
+                        JavaScript
+                    </button>
+                </div>
+
+                <div class="editor-wrap" data-pane="html">
+                    <div id="ed_html" class="editor"></div>
+                </div>
+                <div class="editor-wrap" data-pane="css">
+                    <div id="ed_css" class="editor"></div>
+                </div>
+                <div class="editor-wrap" data-pane="js">
+                    <div id="ed_js" class="editor"></div>
+                </div>
+
+                <div class="stack">
+                    <h3>Resultat</h3>
+                    <iframe id="preview" class="preview"
+                        sandbox="allow-scripts allow-same-origin allow-modals"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Droite de la page -->
+        <aside class="card panel stack">
+            <h2>Output</h2>
+            <div id="output" class="out" aria-live="polite"></div>
+            <div class="row">
+                <button class="btn warn" id="runTests">Lancer avec Test</button>
+                <button class="btn secondary" id="clearOut">Effacer Sortie</button>
+            </div>
+            <h3>Notes</h3>
+            <ul class="muted">
+                <li>Tout marche a l'interieur du navigateur</li>
+                <li>Vous pouvez enregistrer votre travail en fichier JSON et le restaurer</li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <!-- Pied de la page -->
+    <div class="footer">
+        &copy; 2025 Oumar Bobo Binta Diallo. Tous droits réservés.
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.14/ace.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
